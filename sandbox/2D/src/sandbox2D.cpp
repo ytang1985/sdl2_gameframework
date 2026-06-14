@@ -20,8 +20,8 @@ void Sandbox2D::onUpdate() {
     mCurScene->update();
 }
 
-void Sandbox2D::onEvent(SDL_Event& event) {
-        
+bool Sandbox2D::onEvent(SDL_Event& event) {
+    return false;
 }
 
 

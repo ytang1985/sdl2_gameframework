@@ -12,7 +12,7 @@ class Sandbox2D : public Man520::Layer {
         virtual void onAttach() override;
         virtual void onDetach() override;
         virtual void onUpdate() override;
-        virtual void onEvent(SDL_Event& event) override;
+         virtual bool onEvent(SDL_Event& event) override;
     private:
         SandboxScene* mCurScene;        
 };

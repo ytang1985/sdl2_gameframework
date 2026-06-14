@@ -1,4 +1,9 @@
-
-Man520.log
-bin/prog
+.vs/
+.vscode/
 bin/
+bin-int*/
+*.log
+buildlog.txt
+premake5.exe
+sdl2_gameframework/
+Man520.log

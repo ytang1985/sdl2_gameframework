@@ -21,22 +21,29 @@ project "sdl2_gameframework"
     {
         "../../../engine/**.h",
         "../../../engine/**.cpp",
+        "../../../sandbox/**.cpp",
+        "../../../sandbox/**.h",
+        "../../../lib/glad/src/glad.c",
+        "../../../lib/stb/stb_image.cpp",
+        "../../../lib/imgui/*.cpp"
     }
     
-    libdirs { "libs", "../../../lib" }
-    libdirs { "libs", "../../../lib/entt/include" }
-    libdirs { "libs", "../../../lib/spdlog/include" }
-    libdirs { "libs", "../../../lib/stb"}
-    libdirs { "libs", "../../../lib/glm"}
-    libdirs { "libs", "../../../lib/glad/include"}
-    libdirs { "libs", "../../../lib/imgui"}
-    libdirs {"libs", "../../../../../../../Library/Frameworks/SDL2.framework" }
-    
+    includedirs
+    {
+        "../../../engine/**",
+        "../../../lib/spdlog/include",
+        "../../../lib/stb",
+        "../../../lib/glad/include",
+        "../../../lib/entt/include",
+        "../../../lib/imgui"
+    }
+     
     filter "system:macOS"
         cppdialect "C++17"
         staticruntime "On"
         systemversion "lastest"
-
+        buildoptions { "-g -std=c++17 -D MAN520_DEBUG" }
+        linkoptions { "`sdl2-config --libs`" }
     filter "configurations:Debug"
         symbols "On"
      

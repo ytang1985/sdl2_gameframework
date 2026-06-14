@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cassert>
+
 //This ignores all warnings rasied inside External headers
 #pragma warning(push, 0)
 #include <spdlog/spdlog.h>

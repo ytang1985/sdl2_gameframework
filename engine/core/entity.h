@@ -1,7 +1,7 @@
 #pragma once
 
-#include "entt.hpp"
 #include <cassert>
+#include "entt.hpp"
 
 namespace Man520 {
     

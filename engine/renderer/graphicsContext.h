@@ -10,6 +10,7 @@ namespace Man520 {
 
             virtual void init() = 0;
             virtual void swapBuffers() = 0;
+            virtual void makeCurrent() = 0;
 
             static Scope<GraphicsContext> create(void* window);
     };

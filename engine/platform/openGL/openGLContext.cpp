@@ -16,7 +16,11 @@ namespace Man520 {
         // Before we create our window, specify OpenGL version
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG); //required on MAC
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);                                     
+#ifdef MAN520_PLATFORM_MACOS
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
+#else
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 5);
+#endif
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);            
           
         SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER,1);                                               
@@ -38,13 +42,16 @@ namespace Man520 {
 #ifdef MAN520_PLATFORM_MACOS
         MAN520_CORE_ASSERT(GLVersion.major > 4 || (GLVersion.major == 4 && GLVersion.minor >= 1), "OpenGL version 4.1 or above is required!");
 #else
-        //TODO: upgrade openGL core version 4.5
         MAN520_CORE_ASSERT(GLVersion.major > 4 || (GLVersion.major == 4 && GLVersion.minor >= 5), "OpenGL version 4.5 or above is required!");
 #endif
     }
 
     void OpenGLContext::swapBuffers() {
         SDL_GL_SwapWindow(mWindowHandle);
+    }
+
+    void OpenGLContext::makeCurrent() {
+        SDL_GL_MakeCurrent(mWindowHandle, mGLContext);
     }
 
 }

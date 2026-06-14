@@ -3,7 +3,7 @@
 #include "core/application.h"
 #include "core/layer.h"
 #include "core/log.h"
-#include "core/assert.h"
+#include "core/mzassert.h"
 #include "core/input.h"
 
 #include "renderer/renderer.h"

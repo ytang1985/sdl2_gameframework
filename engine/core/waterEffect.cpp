@@ -94,21 +94,20 @@ namespace Man520 {
     }
 
     void WaterGraphicsComponent::update(GameObject* obj) {
-        m_bg_rects[0]->setRectX(obj->getPosX());
-        m_bg_rects[1]->setRectX(obj->getPosX() > 0 ? obj->getPosX() - 640 : obj->getPosX() + 640);
-        m_fg_rects[0]->setRectY(obj->getPosY());
-        m_fg_rects[1]->setRectY(obj->getPosY() > 0 ? obj->getPosY() - 480 : obj->getPosY() + 480);
-        
-        for(auto r : m_fg_rects) SDL_SetTextureBlendMode(r->getTexture(), mFG_blendMode);
         for(auto r : m_bg_rects) {
-            //SDL_SetTextureBlendMode(r->getTexture(), SDL_BLENDMODE_NONE);
-            r->render(mRenderer);
+            int temp = r->getRectX() + 1;
+            if(temp > 639) temp = -639;
+            r->setRectX(temp);
         }
-       
         for(auto r : m_fg_rects) {
-            //SDL_SetTextureBlendMode(r->getTexture(), mFG_blendMode);
-            r->render(mRenderer);
+            int temp = r->getRectY() + 1;
+            if(temp > 479) temp = -480;
+            r->setRectY(temp);
         }
+
+        for(auto r : m_fg_rects) SDL_SetTextureBlendMode(r->getTexture(), mFG_blendMode);
+        for(auto r : m_bg_rects) r->render(mRenderer);
+        for(auto r : m_fg_rects) r->render(mRenderer);
     }
 
     WaterEffect::WaterEffect(SDL_Renderer* renderer,const std::string& name) {

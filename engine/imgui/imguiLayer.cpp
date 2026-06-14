@@ -107,7 +107,6 @@ namespace Man520 {
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         
         if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
-            auto& window = Application::get().getWindow();
             SDL_Window* backup_current_window = SDL_GL_GetCurrentWindow();
             SDL_GLContext backup_current_context = SDL_GL_GetCurrentContext();
             ImGui::UpdatePlatformWindows();

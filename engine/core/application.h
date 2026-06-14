@@ -6,6 +6,8 @@
 #include "window.h"
 #include <SDL2/SDL.h>
 #include "imgui/imguiLayer.h"
+#include <glad/glad.h>
+#include <vector>
 
 int main(int argc, char* argv[]);
 
@@ -42,6 +44,8 @@ namespace  Man520 {
             static Application& get() { return *sInstance; }
         private:
             void runLoop();
+            void compositeSDL();
+            void createCompositingResources();
                             
             static Application* sInstance;
             ApplicationCommandLineArgs mCommandLineArgs;
@@ -61,6 +65,12 @@ namespace  Man520 {
             Uint32 mDeltaTime;
             Uint32 mMaxFrameRate;
             bool mIsAppRunning;
+            GLuint mCompositeTex = 0;
+            GLuint mQuadVAO = 0;
+            GLuint mQuadVBO = 0;
+            GLuint mQuadEBO = 0;
+            GLuint mCompositeProg = 0;
+            std::vector<Uint8> mPixels;
             friend int ::main(int argc, char* argv[]);
     };
     // To be defined in Client

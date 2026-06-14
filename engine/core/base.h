@@ -39,5 +39,5 @@ namespace Man520 {
 
 }
 
-#include "assert.h"
+#include "mzassert.h"
 #include "log.h"
